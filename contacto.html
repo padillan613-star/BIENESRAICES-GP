@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contacto - Bienes Raíces GP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80") no-repeat center center fixed;
+      background-size: cover;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      z-index: -1;
+    }
+    header {
+      background-color: rgba(0, 0, 0, 0.75);
+      color: #fff;
+      padding: 25px;
+      text-align: center;
+      animation: fadeInDown 1s ease;
+    }
+    .container {
+      max-width: 750px;
+      margin: 40px auto;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 1.2s ease;
+    }
+    h2 {
+      color: #003366;
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      background-color: #0066cc;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #004d99;
+      transform: scale(1.05);
+    }
+    #map {
+      height: 250px;
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+    /* Animaciones */
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    
+    /* Estilo para el botón de volver */
+    .btn-back {
+      display: block;
+      margin: 30px auto;
+      padding: 12px 30px;
+      background: linear-gradient(90deg, #FFD700, #FFA500);
+      color: #000;
+      font-weight: 600;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      text-decoration: none;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      max-width: 250px;
+    }
+    .btn-back:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    
+    /* Mensaje de confirmación */
+    .confirmation {
+      display: none;
+      background: rgba(0, 200, 0, 0.2);
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bienes Raíces GP - Contáctanos</h1>
+  </header>
+
+  <div class="container">
+    <!-- Formulario modificado -->
+    <section>
+      <h2>Formulario de Contacto</h2>
+      <form id="contactForm">
+        <label for="nombre">Nombre completo:</label>
+        <input type="text" id="nombre" required />
+
+        <label for="tipo">Tipo de consulta:</label>
+        <select id="tipo">
+          <option value="Comprar">Comprar</option>
+          <option value="Vender">Vender</option>
+          <option value="Agendar cita">Agendar cita</option>
+        </select>
+
+        <label for="mensaje">Mensaje:</label>
+        <textarea id="mensaje" rows="5" required></textarea>
+
+        <button type="submit">Enviar</button>
+      </form>
+      <div id="confirmation" class="confirmation"></div>
+    </section>
+
+    <!-- Info -->
+    <section style="margin-top: 40px;">
+      <h2>Información de Contacto</h2>
+      <p><strong>Correo:</strong> contacto@bienesraicesgp.com</p>
+      <p><strong>Dirección:</strong> Av. Principal #45, Juticalpa, Olancho, Honduras</p>
+      <p><strong>Horario:</strong> Lunes a Viernes, 8:00 a.m. - 5:00 p.m.</p>
+    </section>
+
+    <!-- Mapa -->
+    <section>
+      <h2>Ubicación en el mapa</h2>
+      <div id="map"></div>
+    </section>
+  </div>
+
+  <!-- Redes sociales -->
+  <section style="text-align: center; margin-top: 30px; padding: 20px; background: rgba(0,0,0,0.7);">
+    <h2 style="color: white;">Síguenos en nuestras redes</h2>
+    <div style="display: flex; justify-content: center; gap: 25px; margin-top: 15px;">
+      <a href="https://www.instagram.com/bienes.y.raices001" target="_blank" title="Instagram">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" style="width: 40px;" />
+      </a>
+      <a href="https://wa.me/50497512041?text=Hola%20estoy%20interesado%20en%20una%20propiedad" target="_blank" title="WhatsApp">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" style="width: 40px;" />
+      </a>
+     <a href="https://www.facebook.com/Bienesraices GP" target="_blank" title="Facebook">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" style="width: 40px;" />
+      </a>
+    </div>
+  </section>
+
+  <!-- Botón para volver a la Página Principal -->
+  <a href="index.html" class="btn-back">← Volver a la Página Principal</a>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+  <script>
+    // Mapa interactivo
+    const map = L.map("map").setView([14.665572, -86.2170992], 16);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; OpenStreetMap contributors',
+    }).addTo(map);
+    L.marker([14.665572, -86.2170992]).addTo(map)
+      .bindPopup("<b>Bienes Raíces GP</b><br>Juticalpa, Olancho")
+      .openPopup();
+
+    // Formulario con WhatsApp
+    const telefono = "50497512041"; // tu número de WhatsApp
+
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value;
+      const tipo = document.getElementById("tipo").value;
+      const mensaje = document.getElementById("mensaje").value;
+
+      const texto = `Hola, mi nombre es ${nombre}.\nTipo de consulta: ${tipo}\nMensaje: ${mensaje}`;
+      const url = `https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`;
+      
+      // Mostrar confirmación
+      const confirmation = document.getElementById('confirmation');
+      confirmation.innerHTML = `¡Gracias ${nombre}!<br>Redirigiendo a WhatsApp para continuar con tu consulta sobre ${tipo}.`;
+      confirmation.style.display = 'block';
+      
+      // Limpiar formulario
+      this.reset();
+      
+      // Redirigir a WhatsApp después de un breve retraso
+      setTimeout(() => {
+        window.open(url, "_blank");
+      }, 2000);
+    });
+  </script>
+</body>
+</html>

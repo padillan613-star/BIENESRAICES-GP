@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Servicios | Bienes Raíces</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+    }
+
+    /* Menú de navegación */
+    nav {
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+    }
+    .nav-menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      gap: 25px;
+    }
+    .nav-menu li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 15px;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    .nav-menu li a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    header {
+      background-color: rgba(0, 0, 0, 0.7);
+      text-align: center;
+      padding: 40px 20px;
+    }
+    header h1 {
+      font-size: 2.8rem;
+      margin: 0;
+      color: #ffffff;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .btn-principal {
+      display: inline-block;
+      margin: 20px auto;
+      padding: 12px 25px;
+      background: yellow;
+      color: black;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: 0.3s;
+    }
+    .btn-principal:hover {
+      background: gold;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .card {
+      background-color: rgba(255, 255, 255, 0.96);
+      color: #333;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+    }
+    .card h2 {
+      color: #000;
+      font-weight: 700;
+      margin-top: 0;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 0.05em;
+    }
+    .precio {
+      margin-top: auto;
+      font-weight: bold;
+      color: #000;
+      font-size: 1.1rem;
+    }
+
+    .tabla-servicios {
+      max-width: 1000px;
+      margin: 50px auto 60px auto;
+      padding: 30px 40px;
+      background: rgba(0,0,0,0.7);
+      border-radius: 15px;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .tabla-servicios h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 700;
+      font-size: 2rem;
+      color: #fff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+      color: #fff;
+    }
+    thead tr { background-color: #333; }
+    thead th, tbody td {
+      padding: 12px;
+      border: 1px solid #fff;
+      text-align: left;
+    }
+    tbody tr:nth-child(even) { background-color: #222; }
+    tbody tr:hover { background-color: #444; }
+    table button {
+      background: #4CAF50;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .encuesta {
+      background: rgba(255,255,255,0.95);
+      color: #333;
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .encuesta h2 { text-align:center; margin-bottom:20px; }
+    .opcion {
+      background: #eee;
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .opcion span { position: relative; z-index: 1; }
+    .barra {
+      position: absolute; top:0; left:0;
+      height: 100%;
+      background: linear-gradient(90deg, #4CAF50, #81C784);
+      width: 0%;
+      transition: width 0.5s ease;
+      border-radius: 12px;
+    }
+
+    .valoracion {
+      background: rgba(0,0,0,0.8);
+      padding: 30px;
+      text-align: center;
+      margin: 50px auto;
+      border-radius: 15px;
+      max-width: 700px;
+    }
+    #estrellas { display:flex; justify-content:center; font-size:2rem; cursor:pointer; }
+    #estrellas .estrella { color:#ccc; margin:0 5px; transition:0.3s; }
+
+    .formulario {
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 25px;
+      background: rgba(255,255,255,0.95);
+      color: #333;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .formulario h2 { text-align:center; margin-bottom:20px; }
+    .formulario input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .formulario button {
+      padding: 12px 20px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    #listaPreguntas li {
+      background:#eee; color:#333; padding:10px; margin:6px 0; border-radius:8px;
+    }
+
+    .qr-section {
+      max-width: 800px;
+      margin: 50px auto;
+      text-align: center;
+      background: rgba(255,255,255,0.95);
+      color: #111;
+      padding: 30px;
+      border-radius: 15px;
+    }
+    .qr-section img { width:150px; margin:15px; border:3px solid #000; border-radius:10px; }
+
+    .cookies {
+      position: fixed;
+      bottom: 15px; left: 15px;
+      background: #111; color:#fff;
+      padding:15px 20px; border-radius:10px;
+      display:none; z-index:1000;
+    }
+    .cookies button {
+      margin-left:10px;
+      background: #4CAF50; border:none;
+      padding:8px 14px; border-radius:6px;
+      cursor:pointer; color:#fff;
+    }
+
+    footer {
+      background-color: rgba(0, 0, 0, 0.8);
+      text-align: center;
+      padding: 25px;
+      color: #ccc;
+      font-size: 0.9rem;
+      margin-top: 20px;
+    }
+
+    /* Nuevo botón al final */
+    .btn-back {
+      display: block;
+      margin: 30px auto;
+      padding: 12px 25px;
+      background: linear-gradient(90deg, #FFD700, #FFA500);
+      color: #000;
+      font-weight: 600;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      text-decoration: none;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .btn-back:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Menú de navegación -->
+  <nav>
+    <div class="nav-container">
+      <ul class="nav-menu">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#tabla">Precios</a></li>
+        <li><a href="#encuesta">Encuesta</a></li>
+        <li><a href="#valoracion">Valoración</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a href="#qr">QR</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Servicios Profesionales en Bienes Raíces</h1>
+  </header>
+
+  <!-- Tarjetas -->
+  <div class="container" id="servicios">
+    <a href="https://propiedadeshonduras.com/" class="card" target="_blank" rel="noopener noreferrer">
+      <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=80" alt="Compra y Venta de Casas" />
+      <div class="card-content">
+        <h2>Compra y Venta de Casas</h2>
+        <p>Encuentra tu hogar ideal o vende tu propiedad con asesoría profesional y respaldo legal.</p>
+        <p class="precio">Desde $150</p>
+      </div>
+    </a>
+    <a href="https://www.fazwaz.com.hn/terreno-parcela-en-venta/honduras" class="card" target="_blank" rel="noopener noreferrer">
+      <img src="https://images.unsplash.com/photo-1599423300746-b62533397364?auto=format&fit=crop&w=800&q=80" alt="Terrenos Urbanos y Rurales" />
+      <div class="card-content">
+        <h2>Terrenos Urbanos y Rurales</h2>
+        <p>Adquiere o vende terrenos estratégicamente ubicados, con papelería en regla.</p>
+        <p class="precio">Desde $80/m²</p>
+      </div>
+    </a>
+    <a href="https://bienesraicestegucigalpa.hn/alquiler-de-edificios/" class="card" target="_blank" rel="noopener noreferrer">
+      <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Venta y Renta de Edificios" />
+      <div class="card-content">
+        <h2>Venta y Renta de Edificios</h2>
+        <p>Inversiones comerciales en edificios modernos o clásicos, con alta rentabilidad.</p>
+        <p class="precio">Consultar</p>
+      </div>
+    </a>
+    <a href="https://www.csbienesraices.com/Propiedades" class="card" target="_blank" rel="noopener noreferrer">
+      <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=800&q=80" alt="Administración de Inmuebles" />
+      <div class="card-content">
+        <h2>Administración de Inmuebles</h2>
+        <p>Nos encargamos de cobros, mantenimientos y trato con inquilinos por ti.</p>
+        <p class="precio">Desde $80/mes</p>
+      </div>
+    </a>
+    <a href="https://bienesraicestegucigalpa.hn/avaluo-de-propiedades-en-tegucigalpa/" class="card" target="_blank" rel="noopener noreferrer">
+      <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80" alt="Valuación de Propiedades" />
+      <div class="card-content">
+        <h2>Valuación de Propiedades</h2>
+        <p>Conoce el valor real de tu propiedad con análisis técnico y del mercado actual.</p>
+        <p class="precio">Desde $100</p>
+      </div>
+    </a>
+    <a href="https://corcelabogados.com/abogados-inmobiliarios/servicios-legales-inmobiliarios/" class="card" target="_blank" rel="noopener noreferrer">
+      <img src="https://images.unsplash.com/photo-1589391886645-d51941baf7fb?auto=format&fit=crop&w=800&q=80" alt="Servicios Legales Inmobiliarios" />
+      <div class="card-content">
+        <h2>Servicios Legales Inmobiliarios</h2>
+        <p>Contratos, escrituras, revisiones y todo el respaldo jurídico para tu tranquilidad.</p>
+        <p class="precio">Consultar</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Tabla de Servicios -->
+  <section class="tabla-servicios" id="tabla">
+    <h2>Servicios Disponibles</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Servicio</th>
+          <th>Descripción</th>
+          <th>Precio</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Compra/Venta</td>
+          <td>Asesoría completa en compra y venta de casas.</td>
+          <td>$150</td>
+          <td><button>Consultar</button></td>
+        </tr>
+        <tr>
+          <td>Renta</td>
+          <td>Propiedades en renta con contrato seguro.</td>
+          <td>$100</td>
+          <td><button>Consultar</button></td>
+        </tr>
+        <tr>
+          <td>Terrenos</td>
+          <td>Terrenos urbanos y rurales disponibles.</td>
+          <td>$50</td>
+          <td><button>Consultar</button></td>
+        </tr>
+        <tr>
+          <td>Administración</td>
+          <td>Administración profesional de propiedades.</td>
+          <td>$80</td>
+          <td><button>Consultar</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Encuesta -->
+  <section class="encuesta" id="encuesta">
+    <h2>¿Cuál servicio te interesa más?</h2>
+    <div class="opcion" onclick="votar(0)"><span>Compra y Venta</span><div class="barra" id="barra0"></div></div>
+    <div class="opcion" onclick="votar(1)"><span>Terrenos</span><div class="barra" id="barra1"></div></div>
+    <div class="opcion" onclick="votar(2)"><span>Renta</span><div class="barra" id="barra2"></div></div>
+    <div class="opcion" onclick="votar(3)"><span>Administración</span><div class="barra" id="barra3"></div></div>
+    <p style="margin-top:15px;text-align:center;">Total votos: <span id="totalVotos">0</span></p>
+  </section>
+
+  <!-- Valoración -->
+  <div class="valoracion" id="valoracion">
+    <h2>Valora Nuestros Servicios</h2>
+    <div id="estrellas">
+      <span class="estrella" data-num="1">★</span>
+      <span class="estrella" data-num="2">★</span>
+      <span class="estrella" data-num="3">★</span>
+      <span class="estrella" data-num="4">★</span>
+      <span class="estrella" data-num="5">★</span>
+    </div>
+    <p id="mensajeValoracion"></p>
+  </div>
+
+  <!-- Preguntas Dinámicas -->
+  <section class="formulario" id="preguntas">
+    <h2>Preguntas de los Usuarios</h2>
+    <input type="text" id="nuevaPregunta" placeholder="Escribe tu pregunta...">
+    <button onclick="agregarPregunta()">Agregar Pregunta</button>
+    <h3 style="margin-top:20px;">Preguntas Recientes:</h3>
+    <ul id="listaPreguntas"></ul>
+  </section>
+
+  <!-- QR Section -->
+  <section class="qr-section" id="qr">
+    <h2>Escanea y Descubre Propiedades</h2>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://propiedadeshonduras.com/" alt="QR Casa 1">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://bienesraicestegucigalpa.hn/" alt="QR Casa 2">
+  </section>
+
+  <!-- BOTÓN VOLVER A PÁGINA PRINCIPAL AL FINAL -->
+  <a href="index.html" class="btn-back">
+    ← Volver a la Página Principal
+  </a>
+
+  <footer>
+    &copy; 2025 Bienes Raíces Honduras. Todos los derechos reservados.
+  </footer>
+
+  <script>
+    // Encuesta
+    let votos = [0,0,0,0];
+    function votar(idx){
+      votos[idx]++;
+      actualizarBarras();
+    }
+    function actualizarBarras(){
+      let total = votos.reduce((a,b)=>a+b,0);
+      document.getElementById("totalVotos").innerText = total;
+      for(let i=0;i<votos.length;i++){
+        document.getElementById("barra"+i).style.width = total ? (votos[i]/total*100)+"%" : "0%";
+      }
+    }
+
+    // Valoración
+    const estrellas = document.querySelectorAll('#estrellas .estrella');
+    let calificacion = 0;
+
+    estrellas.forEach(e => {
+      e.addEventListener('mouseover', ()=>{ pintarEstrellas(e.dataset.num); });
+      e.addEventListener('click', ()=>{ 
+        calificacion = e.dataset.num; 
+        document.getElementById('mensajeValoracion').innerText = 'Gracias por valorar '+calificacion+' estrellas'; 
+      });
+      e.addEventListener('mouseout', ()=>{ pintarEstrellas(calificacion); });
+    });
+
+    function pintarEstrellas(num){
+      estrellas.forEach(e=>{
+        e.style.color = e.dataset.num <= num ? '#FFD700' : '#ccc';
+      });
+    }
+
+    // Preguntas dinámicas
+    function agregarPregunta(){
+      const input = document.getElementById("nuevaPregunta");
+      if(input.value.trim()==='') return;
+      const li = document.createElement("li");
+      li.textContent = input.value;
+      document.getElementById("listaPreguntas").appendChild(li);
+      input.value='';
+    }
+
+    // Cookies
+    function aceptarCookies(){
+      document.getElementById('cookiesBox').style.display = 'none';
+    }
+    window.onload = function(){
+      document.getElementById('cookiesBox').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>

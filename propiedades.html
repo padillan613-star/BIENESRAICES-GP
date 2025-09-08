@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propiedades - Bienes Raíces Honduras</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f8f8f8; }
+    header { background: #333; color: white; padding: 20px; text-align: center; position: relative; }
+    
+    /* Menú de navegación fijo */
+    .nav-menu {
+      position: sticky;
+      top: 0;
+      background: #2c3e50;
+      padding: 12px 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+    }
+    
+    .nav-button {
+      padding: 10px 20px;
+      background: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      margin: 0 10px;
+      transition: background 0.3s;
+      font-weight: bold;
+    }
+    
+    .nav-button:hover {
+      background: #2980b9;
+    }
+    
+    .buscador { display: flex; justify-content: center; margin: 20px; gap: 10px; flex-wrap: wrap; }
+    .buscador select, .buscador input, .buscador button { padding: 10px; font-size: 16px; }
+    .buscador button { background: #007BFF; color: white; border: none; cursor: pointer; }
+    .propiedades { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 20px; }
+    .propiedad { background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); overflow: hidden; transition: transform 0.2s; }
+    .propiedad:hover { transform: scale(1.02); }
+    .propiedad img { width: 100%; height: 200px; object-fit: cover; }
+    .propiedad-details { padding: 15px; }
+    .propiedad-details h3 { margin: 0 0 10px 0; }
+    .propiedad-details p { margin: 5px 0; }
+    .btn-detalle { display: inline-block; margin-top: 10px; padding: 10px 15px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; }
+    
+    /* Botón volver */
+    .btn-back {
+      display: block;
+      margin: 30px auto;
+      padding: 12px 30px;
+      background: linear-gradient(90deg, #FFD700, #FFA500);
+      color: #000;
+      font-weight: 600;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      text-decoration: none;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .btn-back:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Propiedades Disponibles en Honduras</h1>
+</header>
+
+<!-- Menú de navegación fijo -->
+<nav class="nav-menu">
+  <div class="nav-container">
+    <a href="index.html" class="nav-button">Inicio</a>
+    <a href="#buscador" class="nav-button">Buscar</a>
+    <a href="#propiedades.html" class="nav-button">Propiedades</a>
+  </div>
+</nav>
+
+<!-- Buscador -->
+<section class="buscador" id="buscador">
+  <select id="tipoPropiedad">
+    <option value="">Tipo de propiedad</option>
+    <option value="casa">Casa</option>
+    <option value="departamento">Departamento</option>
+    <option value="terreno">Terreno</option>
+    <option value="edificio">Edificio</option>
+  </select>
+
+  <select id="ciudad">
+    <option value="">Ciudad</option>
+    <option value="Tegucigalpa">Tegucigalpa</option>
+    <option value="San Pedro Sula">San Pedro Sula</option>
+    <option value="La Ceiba">La Ceiba</option>
+    <option value="Choloma">Choloma</option>
+    <option value="Comayagua">Comayagua</option>
+    <option value="Olancho">Olancho</option>
+    <option value="El Paraiso">El Paraiso</option>
+  </select>
+
+  <input type="number" id="precioMax" placeholder="Precio máximo (L.)">
+
+  <button onclick="filtrarPropiedades()">Buscar</button>
+</section>
+
+<!-- Listado de propiedades -->
+<section class="propiedades" id="propiedades"></section>
+
+<script>
+// Propiedades con URLs de imagen originales y un campo de video para cada una
+const propiedades = [
+  // Casas
+  {nombre:"Casa Moderna Tegucigalpa", ciudad:"Tegucigalpa", tipo:"casa", habitaciones:3, baños:2, m2:200, precio:3500000, imagen:"https://images.homify.com/v1440015283/p/photo/image/832767/JLF_6309.jpg", video:"https://www.youtube.com/watch?v=NmAXHjRgMUg"},
+  {nombre:"Casa Familiar Comayagua", ciudad:"San Pedro Sula", tipo:"casa", habitaciones:4, baños:3, m2:300, precio:6500000, imagen:"https://i.pinimg.com/736x/a9/52/7f/a9527f767dab7dc5d0baf3e90f01d6a5.jpg", video:"https://www.youtube.com/watch?v=SaEKpf2LEPI&list=PLIEpi332556ux0u5QAXkPeMEqu7geUWyA&index=2"},
+  {nombre:"Casa Minimalista San Pedro Sula", ciudad:"Comayagua", tipo:"casa", habitaciones:3, baños:2, m2:200, precio:150000, imagen:"https://i.pinimg.com/originals/96/c6/2d/96c62da590b415414604e152daf46d0a.jpg", video:"https://www.youtube.com/watch?v=5AjTWX9_7lE"},
+  {nombre:"Casa Futurista Yoro", ciudad:"La Ceiba", tipo:"casa", habitaciones:3, baños:3, m2:300, precio:3500000, imagen:"https://www.construyehogar.com/wp-content/uploads/2017/11/Dise%C3%B1o-fachada-casa-moderna.jpg", video:"https://www.youtube.com/watch?v=AsEbtN8dIHA"},
+  {nombre:"Casa Unifamiliar Olancho", ciudad:"Olancho", tipo:"casa", habitaciones:4, baños:2, m2:420, precio:9500000, imagen:"https://i.pinimg.com/736x/5e/c6/3f/5ec63fc29595766a3eb54a6b5046dc37.jpg", video:"https://www.youtube.com/watch?v=_VPkJGQbWHM"},
+ {nombre:"Casa Clasica Choloma", ciudad:"El Paraiso", tipo:"casa", habitaciones:2, baños:2, m2:250, precio:100000, imagen:"https://www.iprojetei.com.br/upload/922/1920x1080.jpg", video:"https://www.youtube.com/watch?v=N5U6b1t07u0"},
+
+  // Departamentos
+  {nombre:"Departamento Elegante San Pedro Sula", ciudad:"San Pedro Sula", tipo:"departamento", habitaciones:10, baños:10, m2:80, precio:400000000, imagen:"https://fachadasde-casas.com/wp-content/uploads/2018/05/Departamento-con-detalles-en-madera-1280x720.jpg", video:"https://www.youtube.com/watch?v=LipQ7m8bQL4"},
+  {nombre:"Departamento Moderno Tegucigalpa", ciudad:"Valle de Angeles", tipo:"departamento", habitaciones:15, baños:15, m2:150, precio:300000000, imagen:"https://cache.enlaceinmobiliario.cl/cdn-cgi/image/format=webp,width=auto,height=293/-66706f6d5b98a6.webp", video:"https://www.youtube.com/watch?v=AQv40mZMVIg"},
+  {nombre:"Departamento Penthouse de lujo Comayagua", ciudad:"Comayagua", tipo:"departamento", habitaciones:10, baños:10, m2:100, precio:380000000, imagen:"https://imgclasificados3.emol.com/Proyectos/imagenes//PR_FOTO_4635_2.jpg", video:"https://www.youtube.com/watch?v=FRsEx3As5C0"},
+
+  // Terrenos
+  {nombre:"Terreno Urbano Los Angeles", ciudad:"Tegucigalpa", tipo:"terreno", habitaciones:0, baños:0, m2:500, precio:1200000, imagen:"https://imgs.search.brave.com/lPP847_A0FQCRorZIrBJvQSpzXwUBptQlYJCMxG9RNg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdDIu/ZGVwb3NpdHBob3Rv/cy5jb20vMTAxMDI2/My8xMTY1NS9pLzQ1/MC9kZXBvc2l0cGhv/dG9zXzExNjU1OTkz/OC1zdG9jay1waG90/by1sYW5kLWZvci1z/YWxlLXNpZ24tYWdh/aW5zdC5qcGc", video:"https://www.youtube.com/watch?v=U8OEn-24Ez8"},
+  {nombre:"Terreno Mediano Colonia Venecia", ciudad:"Comayagua", tipo:"terreno", habitaciones:0, baños:0, m2:500, precio:1200000, imagen:"https://img.freepik.com/fotos-premium/gestion-terrenos-baldios-recuperacion-terrenos-terrenos-construir-casa-vista-aerea-pines-terreno-ubicacion-subdivision-vivienda-desarrollo-residencial-propiedad-venta-alquiler-compra-o-inversion-hogar-expandir_73523-8588.jpg", video:"https://www.youtube.com/watch?v=2fxNE2H63uU"},
+  {nombre:"Terreno Plano Barrrio la Granja", ciudad:"Tegucigalpa", tipo:"terreno", habitaciones:0, baños:0, m2:500, precio:1200000, imagen:"https://img.freepik.com/fotos-premium/terreno-construccion-casa-vista-aerea-terreno-alfileres-ubicacion-alfileres-subdivision-vivienda-desarrollo-residencial-propiedad-venta-alquiler-compra-o-inversion-hogar-o-casa-expandir-suburbio-ciudad_73523-8481.jpg", video:"https://www.youtube.com/watch?v=nlz4AHLlVN8"},
+  {nombre:"Terreno Amplio Las Lomas", ciudad:" San Pedro Sula", tipo:"terreno", m2:500, precio:1200000, imagen:"https://img.resemmedia.com/eyJidWNrZXQiOiJwcmQtbGlmdWxsY29ubmVjdC1iYWNrZW5kLWIyYi1pbWFnZXMiLCJrZXkiOiJwcm9wZXJ0aWVzLzAxOTgwYTEwLTUxMTQtNzE0ZS1hZTQ0LWVmZWE2MDE3NTFlZC8wMTk4MGExOS05ZWI4LTczZDktOTNlZS1hYTI4MmU0MGIyNzIuanBnIiwiYnJhbmQiOiJyZXNlbSIsImVkaXRzIjp7InJvdGF0ZSI6bnVsbCwicmVzaXplIjp7IndpZHRoIjozNTQsImhlaWdodCI6MjQwLCJmaXQiOiJjb3ZlciJ9fX0=", video:"https://www.youtube.com/watch?v=AI3wYZx7Shg"},
+  {nombre:"Terreno Agricola de gran Extencion Alto del Valle", ciudad:"San Pedro Sula", tipo:"terreno", m2:500, precio:1200000, imagen:"https://cdn2.infocasas.com.uy/repo/img/th.outside300x270.afeb35fc7a2a909b33703de82acaa8fcc4967912.jpg", video:"https://www.youtube.com/watch?v=vlAcMXvcpZU"},
+  {nombre:"Terreno Urbano Los Robles", ciudad:"Tegucigalpa", tipo:"terreno", habitaciones:0, baños:0, m2:500, precio:1200000, imagen:"https://www.argenprop.com/static-content/31445671/93d38b6a-79ea-40a0-9fd2-b145db1d3927_u_small.jpg", video:"https://www.youtube.com/watch?v=U8OEn-24Ez8"},
+
+  // Edificios
+  {nombre:"Edificio Comercial Tegucigalpa", ciudad:"Los Angeles", tipo:"edificio", habitaciones:15, baños:10, m2:1000, precio:12000000, imagen:"https://puertasasturmex.com/wp-content/uploads/2020/12/edificios-1.jpeg", video:"https://www.youtube.com/watch?v=fXHqgRg_E_Q"},
+  {nombre:"Edificio Comercial San Pedro Sula", ciudad:"San Pedro Sula", tipo:"edificio", habitaciones:10, baños:8, m2:1000, precio:12000000, imagen:"https://www.mundohvacr.com/wp-content/uploads/2012/11/Edificios-de-alto-desempeno.jpg", video:"https://www.youtube.com/watch?v=Tx-ew0VyJso"},
+  {nombre:"Edificio Comercial Comayagua", ciudad:"Comayagua", tipo:"edificio", habitaciones:11, baños:11, m2:1000, precio:12000000, imagen:"https://trivo.com.ec/wp-content/uploads/2024/01/edificios-modernos.jpg", video:"https://www.youtube.com/watch?v=H97Thzvfxpc"},
+];
+
+// Mostrar propiedades
+function mostrarPropiedades(lista){
+  const contenedor = document.getElementById("propiedades");
+  contenedor.innerHTML = "";
+  if(lista.length === 0){
+    contenedor.innerHTML = "<p>No se encontraron propiedades con esos filtros.</p>";
+    return;
+  }
+  lista.forEach(prop => {
+    contenedor.innerHTML += `
+      <div class="propiedad">
+        <img src="${prop.imagen}" alt="${prop.nombre}">
+        <div class="propiedad-details">
+          <h3>${prop.nombre}</h3>
+          <p>${prop.habitaciones} habitaciones • ${prop.baños} baños • ${prop.m2} m²</p>
+          <p>Precio: L. ${prop.precio.toLocaleString()}</p>
+          <a href="${prop.video}" target="_blank" class="btn-detalle">Ver Detalles</a>
+        </div>
+      </div>
+    `;
+  });
+}
+
+// Filtrado por tipo, ciudad y precio máximo
+function filtrarPropiedades(){
+  const tipo = document.getElementById("tipoPropiedad").value;
+  const ciudad = document.getElementById("ciudad").value;
+  const max = parseInt(document.getElementById("precioMax").value) || Infinity;
+
+  const filtradas = propiedades.filter(p => {
+    return (tipo === "" || p.tipo === tipo) &&
+           (ciudad === "" || p.ciudad === ciudad) &&
+           (p.precio <= max);
+  });
+
+  mostrarPropiedades(filtradas);
+}
+
+// Mostrar todas al cargar
+mostrarPropiedades(propiedades);
+</script>
+
+<!-- Botón para volver a la Página Principal -->
+<a href="index.html" class="btn-back">← Volver a la Página Principal</a>
+
+</body>
+</html>

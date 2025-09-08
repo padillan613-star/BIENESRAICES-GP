@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GP Inmobiliaria</title>
+
+  <!-- Fuente elegante -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+
+    /* ===== ENCABEZADO MODERNO ===== */
+    header {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      background: rgba(13, 59, 102, 0.6);
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .logo {
+      position: relative;
+      width: 80px;
+      height: 70px;
+    }
+
+    .logo .casa .techo {
+      width: 80px;
+      height: 30px;
+      background: #ffffff;
+      clip-path: polygon(0 100%, 50% 0%, 100% 100%);
+      border: 2px solid #0d3b66;
+    }
+
+    .logo .casa .cuerpo {
+      width: 50px;
+      height: 30px;
+      background: #ffffff;
+      position: absolute;
+      top: 30px;
+      left: 15px;
+      border: 2px solid #0d3b66;
+      border-radius: 3px;
+    }
+
+    .logo .casa .puerta {
+      width: 12px;
+      height: 15px;
+      background: #0d3b66;
+      position: absolute;
+      top: 45px;
+      left: 34px;
+      border-radius: 2px;
+    }
+
+    .logo .gp {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #1E3A8A;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    /* ===== MENU MODERNO ===== */
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 5px 0;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: #FFD700;
+      transition: width 0.3s;
+    }
+
+    nav ul li a:hover::after { width: 100%; }
+    nav ul li a:hover { color: #FFD700; }
+
+    /* ===== SLIDESHOW DE FONDO ===== */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: black;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+    }
+
+    .slide.active { opacity: 1; }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      padding: 20px;
+      color: black;
+      text-shadow: 2px 2px 10px rgba(255,255,255,0.7);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 60px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+      border-bottom: 3px solid #FFD700;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .hero h2 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 30px;
+      min-height: 35px;
+    }
+
+    /* ===== BUSCADOR MODERNO ===== */
+    .buscador {
+      margin: 30px auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    .buscador-contenedor {
+      display: flex;
+      width: 400px;
+      border-radius: 50px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      background-color: rgba(255,255,255,0.9);
+    }
+
+    .buscador-contenedor input {
+      flex: 1;
+      padding: 15px 20px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .buscador-contenedor button {
+      background: #FFD700;
+      border: none;
+      padding: 0 25px;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .buscador-contenedor button:hover { background: #ffae00; }
+    .buscador-contenedor input::placeholder { color: #555; font-weight: 500; }
+
+    /* ===== BOTÓN CTA ===== */
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 15px 40px;
+      background: #0d3b66;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover { background: #FFD700; color: #0d3b66; }
+
+    /* ===== AVISO DE COOKIES ===== */
+    .cookies {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #2c3e50;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      z-index: 10000;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+      display: none;
+    }
+    .cookies p {
+      margin: 0;
+      font-size: 14px;
+    }
+    .cookies button {
+      background: #27ae60;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      margin-left: 15px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    .cookies button:hover {
+      background: #219150;
+    }
+
+    @media (max-width: 768px) {
+      header { flex-direction: column; padding: 15px; }
+      nav ul { flex-direction: column; gap: 10px; margin-top: 10px; }
+      .hero h1 { font-size: 40px; }
+      .hero h2 { font-size: 20px; }
+      .buscador-contenedor { width: 250px; }
+      .cookies { padding: 10px; }
+      .cookies p { margin-bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== ENCABEZADO ===== -->
+  <header>
+    <div class="logo">
+      <div class="casa">
+        <div class="techo"></div>
+        <div class="cuerpo"></div>
+        <div class="puerta"></div>
+      </div>
+      <div class="gp">GP</div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="propiedades.html">Propiedades</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="agente.html">Agente</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1950&q=80');"></div>
+    <div class="slide" style="background-image: url('https://arquitectopablorestrepo.com/wp-content/uploads/2019/04/RENDER-6.jpg');"></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1950&q=80');"></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1613977257363-707ba9348227');"></div>
+
+    <div class="hero-content">
+      <h1>Tu hogar ideal te espera</h1>
+      <h2 id="texto-dinamico"></h2>
+
+      <!-- ===== BUSCADOR MODERNO ===== -->
+      <section class="buscador">
+        <div class="buscador-contenedor">
+          <input type="text" id="busqueda" placeholder="Buscar propiedades...">
+          <button id="btn-buscar"><span>🔍</span></button>
+        </div>
+      </section>
+
+      <!-- Botón -->
+      <a href="propiedades.html" class="btn">Explora</a>
+    </div>
+  </section>
+
+  <!-- ===== AVISO DE COOKIES ===== -->
+  <div class="cookies" id="cookiesBox">
+    <p>
+      Usamos cookies para mejorar tu experiencia en nuestro sitio de <b>bienes raíces</b>, 
+      mostrarte propiedades que se ajusten a tus intereses y personalizar tu búsqueda.
+      ¿Aceptas?
+    </p>
+    <button onclick="aceptarCookies()">Aceptar</button>
+  </div>
+
+  <script>
+    // ==== SLIDESHOW ====
+    const slides = document.querySelectorAll(".slide");
+    let index = 0;
+    setInterval(() => {
+      slides.forEach(slide => slide.classList.remove("active"));
+      index = (index + 1) % slides.length;
+      slides[index].classList.add("active");
+    }, 5000);
+
+    // ==== TEXTOS DINÁMICOS ====
+    const textos = [
+      "Encuentra la casa de tus sueños",
+      "Compra, vende o alquila con nosotros",
+      "Los mejores inmuebles a tu alcance",
+      "Invierte en tu futuro con seguridad",
+      "Propiedades exclusivas para ti"
+    ];
+    let i = 0;
+    const textoDinamico = document.getElementById("texto-dinamico");
+    function cambiarTexto() {
+      textoDinamico.textContent = textos[i];
+      i = (i + 1) % textos.length;
+    }
+    cambiarTexto();
+    setInterval(cambiarTexto, 4000);
+
+    // ==== BUSCADOR MEJORADO ====
+    const btnBuscar = document.getElementById("btn-buscar");
+    btnBuscar.addEventListener("click", () => {
+      const query = document.getElementById("busqueda").value.trim();
+      if(query) {
+        // Buscar propiedades en el sitio en lugar de Google
+        window.location.href = `propiedades.html?busqueda=${encodeURIComponent(query)}`;
+      }
+    });
+
+    document.getElementById("busqueda").addEventListener("keypress", (e) => {
+      if(e.key === "Enter") {
+        e.preventDefault();
+        btnBuscar.click();
+      }
+    });
+
+    // ==== COOKIES ====
+    function checkCookies() {
+      if (!localStorage.getItem('cookiesAceptadas')) {
+        document.getElementById("cookiesBox").style.display = "block";
+      }
+    }
+
+    function aceptarCookies() {
+      localStorage.setItem('cookiesAceptadas', 'true');
+      document.getElementById("cookiesBox").style.display = "none";
+    }
+
+    // Mostrar aviso de cookies si no se han aceptado
+    window.addEventListener('DOMContentLoaded', checkCookies);
+  </script>
+</body>
+</html>
